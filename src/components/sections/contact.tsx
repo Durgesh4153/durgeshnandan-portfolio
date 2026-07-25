@@ -1,9 +1,10 @@
 "use client";
 
-import { Mail, Phone, Download } from "lucide-react";
+import { Mail, Phone, Download, ExternalLink } from "lucide-react";
 import { SectionWrapper } from "../section-wrapper";
 import { SectionHeading } from "../ui/section-heading";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -21,81 +22,114 @@ function LinkedinIcon({ className }: { className?: string }) {
   );
 }
 
-export default function ContactSection() {
-  const contacts = [
-    { icon: Mail, label: "Email", value: "durgeshnandan4153@gmail.com", href: "mailto:durgeshnandan4153@gmail.com", isLucide: true },
-    { icon: Phone, label: "Phone", value: "+91 8169124990", href: "tel:+918169124990", isLucide: true },
-  ];
+const contacts = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: "durgeshnandan4153@gmail.com",
+    href: "mailto:durgeshnandan4153@gmail.com",
+    color: "group-hover:text-rose-400 group-hover:bg-rose-500/10 group-hover:border-rose-500/20",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+91 8169124990",
+    href: "tel:+918169124990",
+    color: "group-hover:text-sky-400 group-hover:bg-sky-500/10 group-hover:border-sky-500/20",
+  },
+];
 
+export default function ContactSection() {
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-24">
       <SectionWrapper>
-        <SectionHeading title="Get In Touch" subtitle="Let's connect and build something together" />
-        
-        <div className="max-w-2xl mx-auto mt-12">
-          <div className="p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-            <div className="space-y-4">
-              {contacts.map((contact, i) => {
-                const Icon = contact.icon;
+        <SectionHeading title="Get In Touch" subtitle="I'm always open to new opportunities and conversations." />
+
+        <div className="mt-14 max-w-2xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="rounded-2xl glass-card overflow-hidden"
+          >
+            {/* Header */}
+            <div className="px-8 pt-8 pb-6 border-b border-white/[0.06]">
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                Whether it's a project collaboration, internship opportunity, or just a hello —
+                feel free to reach out. I'll get back to you as soon as I can.
+              </p>
+            </div>
+
+            {/* Contact rows */}
+            <div className="p-6 space-y-2">
+              {contacts.map((c, i) => {
+                const Icon = c.icon;
                 return (
-                  <Link 
-                    key={i} 
-                    href={contact.href}
-                    target="_blank"
-                    rel="noopener noreferrer" 
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/10 group"
+                  <Link
+                    key={i}
+                    href={c.href}
+                    className={`group flex items-center gap-4 p-4 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200`}
                   >
-                    <div className="p-3 rounded-lg bg-white/5 text-zinc-400 group-hover:text-emerald-500 group-hover:bg-emerald-500/10 transition-colors">
-                      <Icon className="w-5 h-5" />
+                    <div className={`p-2.5 rounded-lg bg-white/[0.05] border border-white/[0.07] text-zinc-400 transition-all duration-200 ${c.color}`}>
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <div>
-                      <p className="text-sm text-zinc-500 mb-0.5">{contact.label}</p>
-                      <p className="text-white font-medium">{contact.value}</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs text-zinc-600 mb-0.5 uppercase tracking-wider">{c.label}</p>
+                      <p className="text-white text-sm font-medium truncate">{c.value}</p>
                     </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
                   </Link>
                 );
               })}
 
               {/* GitHub */}
-              <Link 
+              <Link
                 href="https://github.com/Durgesh4153"
                 target="_blank"
-                rel="noopener noreferrer" 
-                className="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/10 group"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-4 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200"
               >
-                <div className="p-3 rounded-lg bg-white/5 text-zinc-400 group-hover:text-emerald-500 group-hover:bg-emerald-500/10 transition-colors">
-                  <GithubIcon className="w-5 h-5" />
+                <div className="p-2.5 rounded-lg bg-white/[0.05] border border-white/[0.07] text-zinc-400 group-hover:text-white group-hover:bg-white/10 group-hover:border-white/20 transition-all duration-200">
+                  <GithubIcon className="w-4 h-4" />
                 </div>
-                <div>
-                  <p className="text-sm text-zinc-500 mb-0.5">GitHub</p>
-                  <p className="text-white font-medium">github.com/durgesh4153</p>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs text-zinc-600 mb-0.5 uppercase tracking-wider">GitHub</p>
+                  <p className="text-white text-sm font-medium">github.com/Durgesh4153</p>
                 </div>
+                <ExternalLink className="w-3.5 h-3.5 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
               </Link>
 
               {/* LinkedIn */}
-              <Link 
+              <Link
                 href="https://www.linkedin.com/in/durgesh-nandan/"
                 target="_blank"
-                rel="noopener noreferrer" 
-                className="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/10 group"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-4 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200"
               >
-                <div className="p-3 rounded-lg bg-white/5 text-zinc-400 group-hover:text-emerald-500 group-hover:bg-emerald-500/10 transition-colors">
-                  <LinkedinIcon className="w-5 h-5" />
+                <div className="p-2.5 rounded-lg bg-white/[0.05] border border-white/[0.07] text-zinc-400 group-hover:text-blue-400 group-hover:bg-blue-500/10 group-hover:border-blue-500/20 transition-all duration-200">
+                  <LinkedinIcon className="w-4 h-4" />
                 </div>
-                <div>
-                  <p className="text-sm text-zinc-500 mb-0.5">LinkedIn</p>
-                  <p className="text-white font-medium">linkedin.com/in/durgesh-nandan</p>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs text-zinc-600 mb-0.5 uppercase tracking-wider">LinkedIn</p>
+                  <p className="text-white text-sm font-medium">linkedin.com/in/durgesh-nandan</p>
                 </div>
+                <ExternalLink className="w-3.5 h-3.5 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
               </Link>
             </div>
-            
-            <div className="mt-8 pt-8 border-t border-white/10 flex justify-center">
-              <a href="/resume.pdf" download className="flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-500 text-black font-semibold hover:bg-emerald-400 transition-colors shadow-[0_0_20px_-5px_rgba(16,185,129,0.4)]">
+
+            {/* Download resume */}
+            <div className="px-6 pb-6">
+              <a
+                href="/resume.pdf"
+                download
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-500 text-black font-semibold text-sm hover:bg-emerald-400 transition-colors duration-200 shadow-[0_0_24px_rgba(16,185,129,0.3)]"
+              >
                 <Download className="w-4 h-4" />
-                <span>Download Resume</span>
+                Download Resume
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </SectionWrapper>
     </section>

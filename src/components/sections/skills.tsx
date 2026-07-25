@@ -1,19 +1,20 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import Image from "next/image";
 import { SectionWrapper } from "../section-wrapper";
 import { SectionHeading } from "../ui/section-heading";
 
 interface SkillItem {
   name: string;
   status: "Beginner" | "Learning" | "Planned";
+  logo?: string;
   details?: string;
 }
 
 interface SkillCategory {
   category: string;
   emoji: string;
-  color: string;
   items: SkillItem[];
 }
 
@@ -21,57 +22,56 @@ const skillsData: SkillCategory[] = [
   {
     category: "Programming",
     emoji: "💻",
-    color: "emerald",
     items: [
-      { name: "Python", status: "Beginner" },
-      { name: "SQL", status: "Beginner" },
+      { name: "Python", status: "Beginner", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+      { name: "SQL",    status: "Beginner", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" },
     ],
   },
   {
     category: "Database",
     emoji: "🗄️",
-    color: "blue",
     items: [
-      { name: "MySQL", status: "Beginner" },
+      { name: "MySQL", status: "Beginner", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
     ],
   },
   {
     category: "Spreadsheet",
     emoji: "📊",
-    color: "green",
     items: [
-      { name: "Microsoft Excel", status: "Learning", details: "VLOOKUP · Filtering · Sorting · Conditional Formatting · Pivot Tables · Remove Duplicates" },
+      {
+        name: "Microsoft Excel",
+        status: "Learning",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-plain.svg",
+        details: "VLOOKUP · Filtering · Sorting · Conditional Formatting · Pivot Tables",
+      },
     ],
   },
   {
     category: "Libraries",
     emoji: "📦",
-    color: "amber",
     items: [
-      { name: "Pandas", status: "Learning" },
-      { name: "NumPy", status: "Learning" },
+      { name: "Pandas", status: "Learning", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" },
+      { name: "NumPy",  status: "Learning", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" },
     ],
   },
   {
     category: "Learning Next",
     emoji: "🚀",
-    color: "purple",
     items: [
       { name: "Matplotlib", status: "Planned" },
-      { name: "Flask", status: "Planned" },
-      { name: "C", status: "Planned" },
-      { name: "C++", status: "Planned" },
+      { name: "Flask",      status: "Planned", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" },
+      { name: "C",          status: "Planned", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" },
+      { name: "C++",        status: "Planned", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" },
     ],
   },
   {
     category: "Tools",
     emoji: "🛠️",
-    color: "zinc",
     items: [
-      { name: "GitHub", status: "Learning" },
-      { name: "VS Code", status: "Learning" },
-      { name: "Overleaf", status: "Beginner" },
-      { name: "MySQL Workbench", status: "Beginner" },
+      { name: "GitHub",         status: "Learning", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
+      { name: "VS Code",        status: "Learning", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
+      { name: "Overleaf",       status: "Beginner" },
+      { name: "MySQL Workbench",status: "Beginner", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
     ],
   },
 ];
@@ -89,7 +89,7 @@ const container: Variants = {
 
 const item: Variants = {
   hidden: { opacity: 0, y: 24 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  show:   { opacity: 1, y: 0,  transition: { duration: 0.5 } },
 };
 
 export function Skills() {
@@ -111,27 +111,43 @@ export function Skills() {
               variants={item}
               className="group relative p-6 rounded-2xl glass-card overflow-hidden"
             >
-              {/* Top accent line */}
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* Hover top accent */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              <div className="flex items-center gap-3 mb-5">
-                <span className="text-2xl">{category.emoji}</span>
-                <h3 className="text-base font-semibold text-white group-hover:text-emerald-400 transition-colors duration-300">
+              {/* Category header */}
+              <div className="flex items-center gap-2.5 mb-5">
+                <span className="text-xl">{category.emoji}</span>
+                <h3 className="text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors duration-300 uppercase tracking-wide">
                   {category.category}
                 </h3>
               </div>
 
-              <div className="space-y-3.5">
+              {/* Skills list */}
+              <div className="space-y-3">
                 {category.items.map((skill, skillIdx) => (
                   <div key={skillIdx} className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-zinc-300 text-sm font-medium">{skill.name}</span>
+                      <div className="flex items-center gap-2.5">
+                        {skill.logo ? (
+                          <Image
+                            src={skill.logo}
+                            alt={skill.name}
+                            width={18}
+                            height={18}
+                            className="object-contain"
+                            unoptimized
+                          />
+                        ) : (
+                          <div className="w-[18px] h-[18px] rounded-sm bg-white/5 border border-white/10" />
+                        )}
+                        <span className="text-zinc-200 text-sm font-medium">{skill.name}</span>
+                      </div>
                       <span className={`text-[10px] px-2 py-0.5 rounded-full border font-semibold tracking-wide ${statusStyle[skill.status]}`}>
                         {skill.status}
                       </span>
                     </div>
                     {skill.details && (
-                      <p className="text-xs text-zinc-600 leading-relaxed">{skill.details}</p>
+                      <p className="text-xs text-zinc-600 leading-relaxed pl-[26px]">{skill.details}</p>
                     )}
                   </div>
                 ))}

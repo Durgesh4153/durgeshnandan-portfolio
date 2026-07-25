@@ -1,6 +1,5 @@
 "use client";
 
-import { Mail } from "lucide-react";
 import Link from "next/link";
 
 function GithubIcon({ className }: { className?: string }) {
@@ -21,36 +20,54 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="py-10 border-t border-white/[0.06] bg-black/50">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-5">
+    <footer className="relative mt-20 border-t border-white/[0.07]">
+      {/* Subtle top glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" />
 
-        {/* Logo mark */}
-        <div className="text-xl font-bold tracking-tighter">
-          DN<span className="text-emerald-500">.</span>
+      <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col items-center gap-6">
+
+        {/* Logo */}
+        <div className="text-2xl font-bold tracking-tighter">
+          DN<span className="text-emerald-400">.</span>
         </div>
 
-        {/* Social links */}
-        <div className="flex gap-5">
-          <Link href="https://github.com/Durgesh4153" target="_blank" rel="noopener noreferrer"
-            className="p-2 rounded-lg border border-white/[0.06] text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/20 hover:bg-emerald-500/5 transition-all duration-200">
+        {/* Nav links */}
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-500">
+          {["About", "Skills", "Experience", "Projects", "Contact"].map(l => (
+            <a key={l} href={`#${l.toLowerCase()}`} className="hover:text-emerald-400 transition-colors duration-200">
+              {l}
+            </a>
+          ))}
+        </div>
+
+        {/* Social icons — real links, no email */}
+        <div className="flex gap-3">
+          <Link
+            href="https://github.com/Durgesh4153"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white hover:border-emerald-500/30 hover:bg-emerald-500/[0.06] transition-all duration-200 text-sm font-medium"
+          >
             <GithubIcon className="w-4 h-4" />
-            <span className="sr-only">GitHub</span>
+            <span>Durgesh4153</span>
           </Link>
-          <Link href="#" className="p-2 rounded-lg border border-white/[0.06] text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/20 hover:bg-emerald-500/5 transition-all duration-200">
+
+          <Link
+            href="https://www.linkedin.com/in/durgesh-nandan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white hover:border-blue-500/30 hover:bg-blue-500/[0.06] transition-all duration-200 text-sm font-medium"
+          >
             <LinkedinIcon className="w-4 h-4" />
-            <span className="sr-only">LinkedIn</span>
-          </Link>
-          <Link href="mailto:placeholder@email.com" className="p-2 rounded-lg border border-white/[0.06] text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/20 hover:bg-emerald-500/5 transition-all duration-200">
-            <Mail className="w-4 h-4" />
-            <span className="sr-only">Email</span>
+            <span>durgesh-nandan</span>
           </Link>
         </div>
 
-        {/* Credit line only */}
+        {/* Credit */}
         <p className="text-zinc-600 text-xs text-center">
-          Designed & Developed by{" "}
-          <span className="text-zinc-400 font-medium">Durgesh Nandan</span>
-          {" "}· © {new Date().getFullYear()}
+          Designed & Developed by <span className="text-zinc-400 font-medium">Durgesh Nandan</span>
+          <span className="mx-2 text-zinc-700">·</span>
+          © {new Date().getFullYear()}
         </p>
       </div>
     </footer>
