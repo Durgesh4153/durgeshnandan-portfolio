@@ -41,7 +41,6 @@ const skillsData: SkillCategory[] = [
       {
         name: "Microsoft Excel",
         status: "Learning",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-plain.svg",
         details: "VLOOKUP · Filtering · Sorting · Conditional Formatting · Pivot Tables",
       },
     ],
@@ -68,9 +67,8 @@ const skillsData: SkillCategory[] = [
     category: "Tools",
     emoji: "🛠️",
     items: [
-      { name: "GitHub",         status: "Learning", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
+      { name: "GitHub",         status: "Learning", logo: "/logos/github-mark.png" },
       { name: "VS Code",        status: "Learning", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
-      { name: "Overleaf",       status: "Beginner" },
       { name: "MySQL Workbench",status: "Beginner", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
     ],
   },
@@ -117,7 +115,7 @@ export function Skills() {
               {/* Category header */}
               <div className="flex items-center gap-2.5 mb-5">
                 <span className="text-xl">{category.emoji}</span>
-                <h3 className="text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors duration-300 uppercase tracking-wide">
+                <h3 className="text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors uppercase tracking-wide">
                   {category.category}
                 </h3>
               </div>
@@ -129,16 +127,20 @@ export function Skills() {
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         {skill.logo ? (
-                          <Image
-                            src={skill.logo}
-                            alt={skill.name}
-                            width={18}
-                            height={18}
-                            className="object-contain"
-                            unoptimized
-                          />
+                          <div className={`w-[18px] h-[18px] flex items-center justify-center rounded-sm overflow-hidden ${skill.name === "GitHub" ? "bg-white" : ""}`}>
+                            <Image
+                              src={skill.logo}
+                              alt={skill.name}
+                              width={18}
+                              height={18}
+                              className="object-contain"
+                              unoptimized
+                            />
+                          </div>
                         ) : (
-                          <div className="w-[18px] h-[18px] rounded-sm bg-white/5 border border-white/10" />
+                          <div className="w-[18px] h-[18px] rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-[8px] text-zinc-600 font-bold">
+                            {skill.name.charAt(0)}
+                          </div>
                         )}
                         <span className="text-zinc-200 text-sm font-medium">{skill.name}</span>
                       </div>

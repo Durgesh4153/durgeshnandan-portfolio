@@ -1,44 +1,76 @@
 "use client";
 
-import { GraduationCap, School } from "lucide-react";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { SectionWrapper } from "../section-wrapper";
 import { SectionHeading } from "../ui/section-heading";
 
+const educationItems = [
+  {
+    period: "2024 – Present",
+    degree: "B.E. Computer Engineering",
+    institution: "Vasantdada Patil Pratishthan's College of Engineering and Visual Arts",
+    logo: "/logos/vppcoe.png",
+    logoBg: "bg-white",
+    active: true,
+  },
+  {
+    period: "Completed",
+    degree: "School Education",
+    institution: "Rashtriya Military School, Chail",
+    logo: "/logos/rms.png",
+    logoBg: "bg-white",
+    active: false,
+  },
+];
+
 export default function EducationSection() {
   return (
-    <section id="education" className="py-20">
+    <section id="education" className="py-24">
       <SectionWrapper>
-        <SectionHeading title="Education" subtitle="My academic background" />
-        
-        <div className="mt-12 space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
-          {/* Item 1 */}
-          <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-emerald-500/30 bg-black text-emerald-500 shadow-[0_0_20px_-5px_rgba(16,185,129,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-emerald-500/30 transition-colors">
-              <div className="flex flex-col gap-1 mb-3">
-                <span className="text-xs font-semibold text-emerald-500 tracking-wider uppercase">2024 - Present</span>
-                <h3 className="text-lg font-bold text-white">B.E Computer Engineering</h3>
-                <h4 className="text-zinc-400 text-sm">Vasantdada Patil Pratishthan's College of Engineering and Visual Arts</h4>
-              </div>
-            </div>
-          </div>
+        <SectionHeading title="Education" subtitle="My academic background." />
 
-          {/* Item 2 */}
-          <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-black text-zinc-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-              <School className="w-5 h-5" />
-            </div>
-            
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-white/30 transition-colors">
-              <div className="flex flex-col gap-1 mb-3">
-                <h3 className="text-lg font-bold text-white">School Education</h3>
-                <h4 className="text-zinc-400 text-sm">Rashtriya Military School, Chail</h4>
+        <div className="mt-14 max-w-2xl space-y-5">
+          {educationItems.map((edu, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="group flex items-start gap-5 p-6 rounded-2xl glass-card overflow-hidden relative"
+            >
+              {/* Top accent */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              {/* Logo */}
+              <div className={`shrink-0 w-14 h-14 rounded-xl overflow-hidden border border-white/10 ${edu.logoBg} p-1`}>
+                <Image
+                  src={edu.logo}
+                  alt={edu.institution}
+                  width={56}
+                  height={56}
+                  className="object-contain w-full h-full"
+                />
               </div>
-            </div>
-          </div>
+
+              {/* Content */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">
+                    {edu.degree}
+                  </h3>
+                  {edu.active && (
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold uppercase tracking-wide">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <p className="text-zinc-400 text-sm leading-snug">{edu.institution}</p>
+                <p className="text-zinc-600 text-xs mt-1.5 font-medium">{edu.period}</p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </SectionWrapper>
     </section>

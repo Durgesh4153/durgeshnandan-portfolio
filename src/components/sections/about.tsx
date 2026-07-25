@@ -7,10 +7,19 @@ import { Timeline } from "../ui/timeline";
 
 const timelineItems = [
   { year: "2024", title: "Started B.E Computer Engineering", subtitle: "Vasantdada Patil Pratishthan's COE" },
-  { year: "2026", title: "Participated — ET Gen AI Hackathon", subtitle: "Semi-Finalist · The Economic Times" },
-  { year: "2026", title: "Winner — Obscure Code Conquest", subtitle: "Technetics 2K26 · Dept. of Computer Engineering" },
+  { year: "2026", title: "ET Gen AI Hackathon — Semi-Finalist", subtitle: "The Economic Times Digital" },
+  { year: "2026", title: "Winner — Obscure Code Conquest", subtitle: "Technetics 2K26" },
   { year: "2026", title: "Data Analytics Internship", subtitle: "Utkarsh Small Finance Bank" },
 ];
+
+const bio = [
+  `I'm a Computer Engineering student with a growing interest in data analytics, machine learning, and problem-solving. I enjoy understanding how data can be transformed into meaningful insights and am continuously building my skills in Python, SQL, Excel, Pandas, and NumPy through coursework, projects, and practical experience.`,
+  `Currently, I'm working as a Data Analytics Intern at Utkarsh Small Finance Bank, where I analyse banking and weather datasets to study the relationship between rainfall patterns and repayment collection efficiency across JLG and Microfinance portfolios. My work involves cleaning and validating data, performing exploratory analysis, and developing rainfall-based analytical approaches that support portfolio risk assessment.`,
+  `Beyond academics and my internship, I actively participate in coding competitions and technology events to challenge myself and learn from real-world problem-solving experiences. I was a Semi-Finalist at the ET Gen AI Hackathon 2026 and won Obscure Code Conquest at Technetics 2K26.`,
+  `As someone at the beginning of my career, I'm focused on learning from every opportunity, improving my analytical skills, and building solutions that create meaningful impact.`,
+];
+
+const traits = ["Curious Learner", "Data Driven", "Hackathon Enthusiast", "Problem Solver", "Team Player"];
 
 export function About() {
   return (
@@ -21,25 +30,34 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start mt-14">
 
           {/* Bio */}
-          <div className="lg:col-span-3 space-y-5 text-zinc-400 leading-[1.9] text-[15px]">
-            <p>
-              I'm a <span className="text-white font-medium">Computer Engineering student</span> with a genuine curiosity for how technology shapes the world. I'm currently deepening my skills in <span className="text-emerald-400 font-medium">Python</span>, data manipulation with <span className="text-emerald-400 font-medium">Pandas & NumPy</span>, and picking up real industry experience along the way.
-            </p>
-            <p>
-              As a <span className="text-white font-medium">Data Analytics Intern at Utkarsh Small Finance Bank</span>, I work with real datasets daily — cleaning, validating, and drawing insights from raw data using Excel, VLOOKUP, and Python libraries.
-            </p>
-            <p>
-              Outside of work, I enjoy competing in hackathons and coding events. I've been a <span className="text-emerald-400 font-medium">Semi-Finalist at the ET Gen AI Hackathon 2026</span> and won the <span className="text-emerald-400 font-medium">Obscure Code Conquest</span> at Technetics 2K26 — both experiences that pushed me to build and think under pressure.
-            </p>
+          <div className="lg:col-span-3 space-y-5">
+            {bio.map((para, i) => (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="text-zinc-400 leading-[1.9] text-[15px]"
+              >
+                {para}
+              </motion.p>
+            ))}
 
             {/* Trait chips */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              {["Curious Learner", "Problem Solver", "Hackathon Enthusiast", "Data Driven", "Team Player"].map(t => (
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+              className="flex flex-wrap gap-2 pt-2"
+            >
+              {traits.map(t => (
                 <span key={t} className="text-xs px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 font-medium">
                   {t}
                 </span>
               ))}
-            </div>
+            </motion.div>
           </div>
 
           {/* Timeline */}
@@ -47,10 +65,10 @@ export function About() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.6 }}
             className="lg:col-span-2 p-6 rounded-2xl glass-card"
           >
-            <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-widest mb-6 flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-zinc-500 uppercase tracking-widest mb-6 flex items-center gap-2">
               <span className="w-4 h-[1px] bg-emerald-500 inline-block" />
               Journey
             </h3>
