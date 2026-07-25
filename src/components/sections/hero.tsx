@@ -24,20 +24,6 @@ export function Hero() {
       <SectionWrapper>
         <div className="flex flex-col items-center text-center space-y-10">
 
-          {/* Availability badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-teal-500/15 bg-teal-500/5 text-xs text-teal-400 font-medium"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-teal-500" />
-            </span>
-            Available for Internships
-          </motion.div>
-
           {/* Avatar */}
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
@@ -90,10 +76,9 @@ export function Hero() {
               className="h-8 flex items-center justify-center text-teal-400 font-semibold text-lg"
             >
               <TypingAnimation words={[
-                "Data Analytics Intern.",
-                "Analyzing Risk Portfolios.",
-                "Working with Python & SQL.",
-                "Solving complex problems.",
+                "Building Data-Driven Solutions.",
+                "Exploring Machine Learning.",
+                "Financial Analytics.",
               ]} />
             </motion.div>
           </div>
