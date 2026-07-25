@@ -14,31 +14,31 @@ function GithubIcon({ className }: { className?: string }) {
 }
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-24">
       <SectionWrapper>
         <SectionHeading title="Projects" subtitle="Some of my recent work" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14">
 
           {/* ================= ET Concierge ================= */}
 
-          <div className="group relative rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all hover:border-emerald-500/50 hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.15)] flex flex-col h-full">
+          <div className="group relative rounded-2xl border border-white/[0.04] bg-white/[0.015] p-6 transition-all hover:border-teal-500/30 hover:shadow-[0_0_24px_rgba(20,184,166,0.08)] flex flex-col h-full">
 
             <div className="flex justify-between items-start mb-4">
-              <div className="p-2 bg-emerald-500/10 rounded-lg">
-                <Code className="w-6 h-6 text-emerald-500" />
+              <div className="p-2 bg-teal-500/10 rounded-lg">
+                <Code className="w-5 h-5 text-teal-400" />
               </div>
 
-              <span className="px-3 py-1 text-xs font-medium text-emerald-500 bg-emerald-500/10 rounded-full border border-emerald-500/20">
+              <span className="px-2.5 py-0.5 text-xs font-semibold text-teal-400 bg-teal-500/10 rounded-full border border-teal-500/25">
                 Solo Project
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-500 transition-colors">
+            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-teal-400 transition-colors">
               Financial ET Concierge
             </h3>
 
-            <p className="text-zinc-400 text-sm mb-3 leading-relaxed">
+            <p className="text-zinc-400 text-sm mb-4 leading-relaxed">
               Solo-built a multi-agent AI financial assistant for the ET ecosystem
               using Angular 19, Gemini 1.5 Flash and AI-assisted development with
               Antigravity.
@@ -58,7 +58,7 @@ export default function ProjectsSection() {
                 ].map((agent) => (
                   <span
                     key={agent}
-                    className="px-2 py-0.5 text-xs text-emerald-400/80 bg-emerald-500/5 rounded border border-emerald-500/10"
+                    className="px-2 py-0.5 text-xs text-teal-400 bg-teal-500/5 rounded border border-teal-500/15"
                   >
                     {agent}
                   </span>
@@ -82,7 +82,7 @@ export default function ProjectsSection() {
                     key={feature}
                     className="flex items-center gap-2 text-xs text-zinc-400"
                   >
-                    <span className="w-1 h-1 rounded-full bg-emerald-500/50"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-500/40"></span>
                     {feature}
                   </li>
                 ))}
@@ -117,19 +117,19 @@ export default function ProjectsSection() {
 
           {/* ================= Agriculture ================= */}
 
-          <div className="group relative rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all hover:border-blue-500/50 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.15)] flex flex-col h-full">
+          <div className="group relative rounded-2xl border border-white/[0.04] bg-white/[0.015] p-6 transition-all hover:border-amber-500/30 hover:shadow-[0_0_24px_rgba(245,158,11,0.08)] flex flex-col h-full">
 
             <div className="flex justify-between items-start mb-4">
-              <div className="p-2 bg-blue-500/10 rounded-lg">
-                <Code className="w-6 h-6 text-blue-500" />
+              <div className="p-2 bg-amber-500/10 rounded-lg">
+                <Code className="w-5 h-5 text-amber-400" />
               </div>
 
-              <span className="px-3 py-1 text-xs font-medium text-blue-500 bg-blue-500/10 rounded-full border border-blue-500/20">
+              <span className="px-2.5 py-0.5 text-xs font-semibold text-amber-400 bg-amber-500/10 rounded-full border border-amber-500/25">
                 Team Project
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-500 transition-colors">
+            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
               AI-based Agriculture Irrigation System
             </h3>
 

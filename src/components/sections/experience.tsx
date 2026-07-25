@@ -27,7 +27,7 @@ export function Experience() {
     <section id="experience" className="py-24 relative">
       <SectionWrapper>
         <SectionHeading title="Experience" />
-
+        
         <div className="max-w-3xl mx-auto mt-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -37,7 +37,7 @@ export function Experience() {
             className="group relative p-7 rounded-2xl glass-card overflow-hidden"
           >
             {/* Hover top accent */}
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             {/* Header */}
             <div className="flex items-start gap-5 mb-7">
@@ -53,7 +53,7 @@ export function Experience() {
               </div>
 
               <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                <h3 className="text-lg font-bold text-white group-hover:text-teal-400 transition-colors">
                   Data Analytics Intern
                 </h3>
                 <p className="text-zinc-300 text-sm font-medium mt-0.5">
@@ -63,7 +63,7 @@ export function Experience() {
                   <Calendar size={11} />
                   <span>June 2026 – Present</span>
                   <span className="mx-1">·</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold uppercase tracking-wide">
+                  <span className="px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[10px] font-semibold uppercase tracking-wide">
                     Active
                   </span>
                 </div>
@@ -84,7 +84,7 @@ export function Experience() {
                   variants={listItem}
                   className="flex items-start gap-3 text-zinc-400 text-sm leading-relaxed"
                 >
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400/60 flex-shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-teal-500/50 flex-shrink-0" />
                   <span>{point}</span>
                 </motion.li>
               ))}

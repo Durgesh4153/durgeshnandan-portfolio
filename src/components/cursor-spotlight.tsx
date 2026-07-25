@@ -21,7 +21,7 @@ export function CursorSpotlight() {
     <motion.div
       className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden md:block"
       animate={{
-        background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(16,185,129,0.06), transparent 40%)`,
+        background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(20,184,166,0.03), transparent 40%)`,
       }}
     />
   );

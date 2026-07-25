@@ -123,7 +123,7 @@ export default function ContactSection() {
               <a
                 href="/resume.pdf"
                 download
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-500 text-black font-semibold text-sm hover:bg-emerald-400 transition-colors duration-200 shadow-[0_0_24px_rgba(16,185,129,0.3)]"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-[#0F1115] font-semibold text-sm transition-all duration-200 border border-teal-600/25 shadow-sm"
               >
                 <Download className="w-4 h-4" />
                 Download Resume

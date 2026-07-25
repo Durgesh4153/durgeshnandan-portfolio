@@ -19,7 +19,11 @@ const bio = [
   `As someone at the beginning of my career, I'm focused on learning from every opportunity, improving my analytical skills, and building solutions that create meaningful impact.`,
 ];
 
-const traits = ["Curious Learner", "Data Driven", "Hackathon Enthusiast", "Problem Solver", "Team Player"];
+const traits = [
+  { text: "Data-Driven", style: "border-teal-500/15 bg-teal-500/5 text-teal-400" },
+  { text: "Curious Learner", style: "border-zinc-500/15 bg-zinc-500/5 text-zinc-400" },
+  { text: "Finance Enthusiast", style: "border-amber-500/15 bg-amber-500/5 text-amber-400" }
+];
 
 export function About() {
   return (
@@ -53,8 +57,8 @@ export function About() {
               className="flex flex-wrap gap-2 pt-2"
             >
               {traits.map(t => (
-                <span key={t} className="text-xs px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 font-medium">
-                  {t}
+                <span key={t.text} className={`text-xs px-3.5 py-1.5 rounded-full border font-medium ${t.style}`}>
+                  {t.text}
                 </span>
               ))}
             </motion.div>
@@ -68,8 +72,8 @@ export function About() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-2 p-6 rounded-2xl glass-card"
           >
-            <h3 className="text-sm font-semibold text-zinc-500 uppercase tracking-widest mb-6 flex items-center gap-2">
-              <span className="w-4 h-[1px] bg-emerald-500 inline-block" />
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-6 flex items-center gap-2">
+              <span className="w-4 h-[1px] bg-teal-500 inline-block" />
               Journey
             </h3>
             <Timeline items={timelineItems} />

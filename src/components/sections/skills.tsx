@@ -75,7 +75,7 @@ const skillsData: SkillCategory[] = [
 ];
 
 const statusStyle: Record<string, string> = {
-  Beginner: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  Beginner: "bg-teal-500/10 text-teal-400 border-teal-500/20",
   Learning:  "bg-amber-500/10  text-amber-400  border-amber-500/20",
   Planned:   "bg-zinc-700/40   text-zinc-400   border-zinc-600/30",
 };
@@ -94,7 +94,7 @@ export function Skills() {
   return (
     <section id="skills" className="py-24 relative">
       <SectionWrapper>
-        <SectionHeading title="Skills & Technologies" subtitle="Honest assessment — no fake progress bars." />
+        <SectionHeading title="Skills & Technologies" />
 
         <motion.div
           variants={container}
@@ -110,7 +110,7 @@ export function Skills() {
               className="group relative p-6 rounded-2xl glass-card overflow-hidden"
             >
               {/* Hover top accent */}
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               {/* Category header */}
               <div className="flex items-center gap-2.5 mb-5">

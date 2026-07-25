@@ -31,13 +31,13 @@ export function Navbar() {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-black/50 backdrop-blur-md border-b border-white/10 py-4'
+          ? 'bg-[#0F1115]/80 backdrop-blur-md border-b border-white/[0.04] py-4'
           : 'bg-transparent py-6'
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="text-xl font-bold tracking-tighter">
-          DN<span className="text-emerald-500">.</span>
+        <Link href="/" className="text-xl font-bold tracking-tighter text-zinc-100">
+          DN<span className="text-teal-500">.</span>
         </Link>
         
         {/* Desktop Nav */}
@@ -46,7 +46,7 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
+              className="text-sm text-zinc-400 hover:text-teal-400 transition-colors font-medium"
             >
               {link.name}
             </Link>
@@ -55,7 +55,7 @@ export function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-zinc-400 hover:text-white"
+          className="md:hidden text-zinc-400 hover:text-zinc-100"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -64,13 +64,13 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-white/10 py-4 px-6 flex flex-col gap-4">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-[#0F1115]/95 backdrop-blur-md border-b border-white/[0.05] py-4 px-6 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="text-lg text-zinc-400 hover:text-white transition-colors"
+              className="text-lg text-zinc-400 hover:text-teal-400 transition-colors font-medium"
             >
               {link.name}
             </Link>

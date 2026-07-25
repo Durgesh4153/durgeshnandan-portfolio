@@ -71,39 +71,39 @@ export default function AchievementsSection() {
                 transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" }}
                 className={`relative group flex items-start gap-5 p-6 rounded-2xl border transition-all duration-300 overflow-hidden ${
                   ach.highlight
-                    ? "border-emerald-500/30 bg-emerald-500/[0.04] hover:border-emerald-500/50 hover:shadow-[0_0_40px_-8px_rgba(16,185,129,0.25)]"
-                    : "border-white/[0.07] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04]"
+                    ? "border-amber-500/20 bg-amber-500/[0.02] hover:border-amber-500/40 hover:shadow-[0_0_24px_rgba(245,158,11,0.08)]"
+                    : "border-white/[0.04] bg-white/[0.015] hover:border-white/[0.09] hover:bg-white/[0.03]"
                 }`}
               >
                 {/* Glow blob for winner */}
                 {ach.highlight && (
-                  <div className="absolute -top-10 -left-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+                  <div className="absolute -top-10 -left-10 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
                 )}
 
                 {/* Icon */}
                 <div className={`shrink-0 p-3 rounded-xl border ${
                   ach.highlight
-                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
-                    : "bg-white/5 border-white/10 text-zinc-400"
+                    ? "bg-amber-500/10 border-amber-500/20 text-amber-400"
+                    : "bg-white/[0.03] border-white/[0.05] text-zinc-400"
                 }`}>
                   <Icon className="w-5 h-5" />
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 font-sans">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
                     <h3 className={`text-base font-semibold ${ach.highlight ? "text-white" : "text-zinc-200"}`}>
                       {ach.title}
                     </h3>
                     <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold border ${
                       ach.highlight
-                        ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/25"
-                        : "text-zinc-500 bg-white/5 border-white/10"
+                        ? "text-amber-400 bg-amber-500/5 border-amber-500/15"
+                        : "text-zinc-500 bg-white/[0.03] border-white/[0.05]"
                     }`}>
                       {ach.role}
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-500 mb-2">{ach.org} · {ach.year}</p>
+                  <p className="text-xs text-zinc-500 mb-2 font-mono">{ach.org} · {ach.year}</p>
                   <p className="text-sm text-zinc-400 leading-relaxed">{ach.detail}</p>
                 </div>
               </motion.div>

@@ -20,21 +20,21 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="relative mt-20 border-t border-white/[0.07]">
+    <footer className="relative mt-20 border-t border-white/[0.05]">
       {/* Subtle top glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-teal-500/30 to-transparent" />
 
       <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col items-center gap-6">
 
         {/* Logo */}
         <div className="text-2xl font-bold tracking-tighter">
-          DN<span className="text-emerald-400">.</span>
+          DN<span className="text-teal-400">.</span>
         </div>
 
         {/* Nav links */}
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-500">
           {["About", "Skills", "Experience", "Projects", "Contact"].map(l => (
-            <a key={l} href={`#${l.toLowerCase()}`} className="hover:text-emerald-400 transition-colors duration-200">
+            <a key={l} href={`#${l.toLowerCase()}`} className="hover:text-teal-400 transition-colors duration-200">
               {l}
             </a>
           ))}
@@ -46,7 +46,7 @@ export default function Footer() {
             href="https://github.com/Durgesh4153"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white hover:border-emerald-500/30 hover:bg-emerald-500/[0.06] transition-all duration-200 text-sm font-medium"
+            className="group flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white hover:border-teal-500/20 hover:bg-teal-500/5 transition-all duration-200 text-sm font-medium"
           >
             <GithubIcon className="w-4 h-4" />
             <span>Durgesh4153</span>

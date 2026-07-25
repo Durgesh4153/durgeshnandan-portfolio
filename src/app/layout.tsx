@@ -1,12 +1,29 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, JetBrains_Mono, IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 import { CursorSpotlight } from '@/components/cursor-spotlight';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { Navbar } from '@/components/navbar';
 import { AnimatedGrid } from '@/components/animated-grid';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-heading',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Durgesh Nandan | Portfolio',
@@ -36,8 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} antialiased bg-black text-white relative min-h-screen overflow-x-hidden`}>
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${ibmPlexSans.variable}`}>
+      <body className="antialiased bg-[#0F1115] text-zinc-300 relative min-h-screen overflow-x-hidden font-sans">
         <ScrollProgress />
         <CursorSpotlight />
         <AnimatedGrid />

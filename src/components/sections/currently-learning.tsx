@@ -31,8 +31,8 @@ const topics = [
     name: "Data Analytics",
     level: 45,
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/anaconda/anaconda-original.svg",
-    color: "from-emerald-500/20 to-teal-400/20",
-    border: "hover:border-emerald-400/30",
+    color: "from-teal-500/20 to-teal-400/20",
+    border: "hover:border-teal-400/30",
   },
   {
     name: "SQL",
@@ -66,7 +66,7 @@ export default function CurrentlyLearningSection() {
               <div className={`absolute inset-0 bg-gradient-to-br ${topic.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl`} />
 
               {/* Top line */}
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <div className="relative z-10">
                 {/* Logo */}
@@ -85,8 +85,8 @@ export default function CurrentlyLearningSection() {
                 <div className="flex items-start justify-between gap-1 mb-3">
                   <h4 className="text-white font-semibold text-sm leading-tight">{topic.name}</h4>
                   <span className="relative flex h-2 w-2 mt-0.5 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-60" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
                   </span>
                 </div>
 
@@ -97,7 +97,7 @@ export default function CurrentlyLearningSection() {
                     whileInView={{ width: `${topic.level}%` }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 + 0.4, duration: 1, ease: "easeOut" }}
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400"
+                    className="h-full rounded-full bg-gradient-to-r from-teal-600 to-teal-400"
                   />
                 </div>
                 <div className="flex justify-between">
