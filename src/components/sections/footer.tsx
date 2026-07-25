@@ -20,32 +20,37 @@ function LinkedinIcon({ className }: { className?: string }) {
 }
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-  
   return (
-    <footer className="py-10 border-t border-white/10 bg-black mt-20">
-      <div className="container mx-auto px-6 flex flex-col items-center">
-        <div className="flex gap-6 mb-6">
-          <Link href="#" className="text-zinc-500 hover:text-emerald-500 transition-colors">
-            <GithubIcon className="w-5 h-5" />
+    <footer className="py-10 border-t border-white/[0.06] bg-black/50">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-5">
+
+        {/* Logo mark */}
+        <div className="text-xl font-bold tracking-tighter">
+          DN<span className="text-emerald-500">.</span>
+        </div>
+
+        {/* Social links */}
+        <div className="flex gap-5">
+          <Link href="https://github.com/Durgesh4153" target="_blank" rel="noopener noreferrer"
+            className="p-2 rounded-lg border border-white/[0.06] text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/20 hover:bg-emerald-500/5 transition-all duration-200">
+            <GithubIcon className="w-4 h-4" />
             <span className="sr-only">GitHub</span>
           </Link>
-          <Link href="#" className="text-zinc-500 hover:text-emerald-500 transition-colors">
-            <LinkedinIcon className="w-5 h-5" />
+          <Link href="#" className="p-2 rounded-lg border border-white/[0.06] text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/20 hover:bg-emerald-500/5 transition-all duration-200">
+            <LinkedinIcon className="w-4 h-4" />
             <span className="sr-only">LinkedIn</span>
           </Link>
-          <Link href="#" className="text-zinc-500 hover:text-emerald-500 transition-colors">
-            <Mail className="w-5 h-5" />
-            <span className="sr-only">Mail</span>
+          <Link href="mailto:placeholder@email.com" className="p-2 rounded-lg border border-white/[0.06] text-zinc-500 hover:text-emerald-400 hover:border-emerald-500/20 hover:bg-emerald-500/5 transition-all duration-200">
+            <Mail className="w-4 h-4" />
+            <span className="sr-only">Email</span>
           </Link>
         </div>
-        
-        <p className="text-zinc-400 text-sm font-medium mb-2 text-center">
-          Designed & Developed by Durgesh Nandan
-        </p>
-        
-        <p className="text-zinc-600 text-xs text-center flex items-center gap-2">
-          Made with Next.js + Tailwind CSS <span className="w-1 h-1 rounded-full bg-zinc-700"></span> © {year}
+
+        {/* Credit line only */}
+        <p className="text-zinc-600 text-xs text-center">
+          Designed & Developed by{" "}
+          <span className="text-zinc-400 font-medium">Durgesh Nandan</span>
+          {" "}· © {new Date().getFullYear()}
         </p>
       </div>
     </footer>

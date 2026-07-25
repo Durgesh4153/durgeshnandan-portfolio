@@ -1,23 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { SectionWrapper } from "../section-wrapper";
 import { SectionHeading } from "../ui/section-heading";
 
 interface SkillItem {
   name: string;
-  status: string;
+  status: "Beginner" | "Learning" | "Planned";
   details?: string;
 }
 
 interface SkillCategory {
   category: string;
+  emoji: string;
+  color: string;
   items: SkillItem[];
 }
 
 const skillsData: SkillCategory[] = [
   {
     category: "Programming",
+    emoji: "💻",
+    color: "emerald",
     items: [
       { name: "Python", status: "Beginner" },
       { name: "SQL", status: "Beginner" },
@@ -25,18 +29,24 @@ const skillsData: SkillCategory[] = [
   },
   {
     category: "Database",
+    emoji: "🗄️",
+    color: "blue",
     items: [
       { name: "MySQL", status: "Beginner" },
     ],
   },
   {
     category: "Spreadsheet",
+    emoji: "📊",
+    color: "green",
     items: [
-      { name: "Microsoft Excel", status: "Learning", details: "VLOOKUP, Filtering, Sorting, Conditional Formatting, Pivot Tables, Remove Duplicates" },
+      { name: "Microsoft Excel", status: "Learning", details: "VLOOKUP · Filtering · Sorting · Conditional Formatting · Pivot Tables · Remove Duplicates" },
     ],
   },
   {
     category: "Libraries",
+    emoji: "📦",
+    color: "amber",
     items: [
       { name: "Pandas", status: "Learning" },
       { name: "NumPy", status: "Learning" },
@@ -44,6 +54,8 @@ const skillsData: SkillCategory[] = [
   },
   {
     category: "Learning Next",
+    emoji: "🚀",
+    color: "purple",
     items: [
       { name: "Matplotlib", status: "Planned" },
       { name: "Flask", status: "Planned" },
@@ -53,6 +65,8 @@ const skillsData: SkillCategory[] = [
   },
   {
     category: "Tools",
+    emoji: "🛠️",
+    color: "zinc",
     items: [
       { name: "GitHub", status: "Learning" },
       { name: "VS Code", status: "Learning" },
@@ -62,73 +76,62 @@ const skillsData: SkillCategory[] = [
   },
 ];
 
-const container = {
+const statusStyle: Record<string, string> = {
+  Beginner: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  Learning:  "bg-amber-500/10  text-amber-400  border-amber-500/20",
+  Planned:   "bg-zinc-700/40   text-zinc-400   border-zinc-600/30",
+};
+
+const container: Variants = {
   hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
+  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
+const item: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show:   { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
-
-function getStatusColor(status: string) {
-  switch (status) {
-    case "Beginner":
-      return "bg-emerald-500/10 text-emerald-500 border-emerald-500/20";
-    case "Learning":
-      return "bg-amber-500/10 text-amber-500 border-amber-500/20";
-    case "Planned":
-      return "bg-zinc-500/10 text-zinc-400 border-zinc-500/20";
-    default:
-      return "bg-zinc-500/10 text-zinc-400 border-zinc-500/20";
-  }
-}
 
 export function Skills() {
   return (
     <section id="skills" className="py-24 relative">
       <SectionWrapper>
-        <SectionHeading title="Skills & Technologies" />
-        
+        <SectionHeading title="Skills & Technologies" subtitle="Honest assessment — no fake progress bars." />
+
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-14"
         >
           {skillsData.map((category, idx) => (
             <motion.div
               key={idx}
               variants={item}
-              className="p-6 rounded-2xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:bg-[rgba(255,255,255,0.05)] hover:border-[rgba(255,255,255,0.15)] hover:shadow-[0_0_20px_rgba(16,185,129,0.05)] transition-all duration-300 group"
+              className="group relative p-6 rounded-2xl glass-card overflow-hidden"
             >
-              <h3 className="text-lg font-semibold text-white mb-6 group-hover:text-emerald-400 transition-colors">
-                {category.category}
-              </h3>
-              <div className="space-y-4">
+              {/* Top accent line */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              <div className="flex items-center gap-3 mb-5">
+                <span className="text-2xl">{category.emoji}</span>
+                <h3 className="text-base font-semibold text-white group-hover:text-emerald-400 transition-colors duration-300">
+                  {category.category}
+                </h3>
+              </div>
+
+              <div className="space-y-3.5">
                 {category.items.map((skill, skillIdx) => (
-                  <div key={skillIdx} className="flex flex-col gap-1.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-zinc-300 font-medium">
-                        {skill.name}
-                      </span>
-                      <span
-                        className={`text-xs px-2 py-0.5 rounded-full border ${getStatusColor(
-                          skill.status
-                        )} whitespace-nowrap`}
-                      >
+                  <div key={skillIdx} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-zinc-300 text-sm font-medium">{skill.name}</span>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full border font-semibold tracking-wide ${statusStyle[skill.status]}`}>
                         {skill.status}
                       </span>
                     </div>
                     {skill.details && (
-                      <span className="text-sm text-zinc-500 leading-snug">
-                        {skill.details}
-                      </span>
+                      <p className="text-xs text-zinc-600 leading-relaxed">{skill.details}</p>
                     )}
                   </div>
                 ))}
